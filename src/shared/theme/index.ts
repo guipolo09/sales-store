@@ -1,0 +1,78 @@
+import { MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
+import { lightColors, darkColors } from './colors';
+
+export { spacing, borderRadius } from './spacing';
+export { typography } from './typography';
+export { lightColors, darkColors } from './colors';
+
+export const lightTheme = {
+  ...MD3LightTheme,
+  colors: {
+    ...MD3LightTheme.colors,
+    primary: lightColors.primary,
+    primaryContainer: lightColors.primaryContainer,
+    onPrimary: lightColors.onPrimary,
+    onPrimaryContainer: lightColors.onPrimaryContainer,
+    secondary: lightColors.secondary,
+    secondaryContainer: lightColors.secondaryContainer,
+    onSecondary: lightColors.onSecondary,
+    onSecondaryContainer: lightColors.onSecondaryContainer,
+    tertiary: lightColors.tertiary,
+    tertiaryContainer: lightColors.tertiaryContainer,
+    onTertiary: lightColors.onTertiary,
+    onTertiaryContainer: lightColors.onTertiaryContainer,
+    surface: lightColors.surface,
+    surfaceVariant: lightColors.surfaceVariant,
+    onSurface: lightColors.onSurface,
+    onSurfaceVariant: lightColors.onSurfaceVariant,
+    background: lightColors.background,
+    onBackground: lightColors.onBackground,
+    error: lightColors.error,
+    errorContainer: lightColors.errorContainer,
+    onError: lightColors.onError,
+    onErrorContainer: lightColors.onErrorContainer,
+    outline: lightColors.outline,
+    outlineVariant: lightColors.outlineVariant,
+    inverseSurface: lightColors.inverseSurface,
+    inverseOnSurface: lightColors.inverseOnSurface,
+    inversePrimary: lightColors.inversePrimary,
+    shadow: lightColors.shadow,
+    scrim: lightColors.scrim,
+  },
+};
+
+export const darkTheme = {
+  ...MD3DarkTheme,
+  colors: {
+    ...MD3DarkTheme.colors,
+    primary: darkColors.primary,
+    primaryContainer: darkColors.primaryContainer,
+    onPrimary: darkColors.onPrimary,
+    onPrimaryContainer: darkColors.onPrimaryContainer,
+    secondary: darkColors.secondary,
+    secondaryContainer: darkColors.secondaryContainer,
+    onSecondary: darkColors.onSecondary,
+    onSecondaryContainer: darkColors.onSecondaryContainer,
+    tertiary: darkColors.tertiary,
+    tertiaryContainer: darkColors.tertiaryContainer,
+    onTertiary: darkColors.onTertiary,
+    onTertiaryContainer: darkColors.onTertiaryContainer,
+    surface: darkColors.surface,
+    surfaceVariant: darkColors.surfaceVariant,
+    onSurface: darkColors.onSurface,
+    onSurfaceVariant: darkColors.onSurfaceVariant,
+    background: darkColors.background,
+    onBackground: darkColors.onBackground,
+    error: darkColors.error,
+    errorContainer: darkColors.errorContainer,
+    onError: darkColors.onError,
+    onErrorContainer: darkColors.onErrorContainer,
+    outline: darkColors.outline,
+    outlineVariant: darkColors.outlineVariant,
+    inverseSurface: darkColors.inverseSurface,
+    inverseOnSurface: darkColors.inverseOnSurface,
+    inversePrimary: darkColors.inversePrimary,
+    shadow: darkColors.shadow,
+    scrim: darkColors.scrim,
+  },
+};
