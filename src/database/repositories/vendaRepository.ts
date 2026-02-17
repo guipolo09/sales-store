@@ -56,7 +56,7 @@ export const vendaRepository = {
   findAll(filtros?: { dataInicio?: string; dataFim?: string; clienteId?: number; status?: StatusVenda }): Venda[] {
     const db = getDatabaseSync();
     let sql = 'SELECT * FROM vendas WHERE 1=1';
-    const params: unknown[] = [];
+    const params: (string | number | null)[] = [];
 
     if (filtros?.dataInicio) {
       sql += ' AND date(created_at) >= date(?)';

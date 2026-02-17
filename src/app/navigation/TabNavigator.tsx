@@ -1,15 +1,31 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { useTheme } from 'react-native-paper';
-import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import type { TabParamList } from './types';
-import { DashboardScreen } from './PlaceholderScreens';
+import { useTheme, IconButton } from 'react-native-paper';
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import type { TabParamList, RootStackParamList } from './types';
+import { DashboardScreen } from '../../modules/dashboard';
 import { EstoqueNavigator } from './EstoqueNavigator';
 import { VendasNavigator } from './VendasNavigator';
 import { FinanceiroNavigator } from './FinanceiroNavigator';
 import { ClientesNavigator } from './ClientesNavigator';
 
 const Tab = createBottomTabNavigator<TabParamList>();
+
+function PerfilHeaderButton() {
+  const theme = useTheme();
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+
+  return (
+    <IconButton
+      icon="account-circle"
+      iconColor={theme.colors.onSurface}
+      size={28}
+      onPress={() => navigation.navigate('Perfil')}
+    />
+  );
+}
 
 export function TabNavigator() {
   const theme = useTheme();
@@ -31,8 +47,12 @@ export function TabNavigator() {
         component={DashboardScreen}
         options={{
           title: 'Dashboard',
+          headerShown: true,
+          headerStyle: { backgroundColor: theme.colors.surface },
+          headerTintColor: theme.colors.onSurface,
+          headerRight: () => <PerfilHeaderButton />,
           tabBarIcon: ({ color, size }) => (
-            <Icon name="view-dashboard" color={color} size={size} />
+            <MaterialCommunityIcons name="view-dashboard" color={color} size={size} />
           ),
         }}
       />
@@ -42,7 +62,7 @@ export function TabNavigator() {
         options={{
           title: 'Estoque',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="package-variant" color={color} size={size} />
+            <MaterialCommunityIcons name="package-variant" color={color} size={size} />
           ),
         }}
       />
@@ -52,7 +72,7 @@ export function TabNavigator() {
         options={{
           title: 'Vendas',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="cart" color={color} size={size} />
+            <MaterialCommunityIcons name="cart" color={color} size={size} />
           ),
         }}
       />
@@ -62,7 +82,7 @@ export function TabNavigator() {
         options={{
           title: 'Financeiro',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="currency-usd" color={color} size={size} />
+            <MaterialCommunityIcons name="currency-usd" color={color} size={size} />
           ),
         }}
       />
@@ -72,7 +92,7 @@ export function TabNavigator() {
         options={{
           title: 'Clientes',
           tabBarIcon: ({ color, size }) => (
-            <Icon name="account-group" color={color} size={size} />
+            <MaterialCommunityIcons name="account-group" color={color} size={size} />
           ),
         }}
       />

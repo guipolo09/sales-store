@@ -2,11 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from 'react-native-paper';
 import type { ClientesStackParamList } from './types';
-import {
-  ClienteListScreen,
-  ClienteFormScreen,
-  ClienteDetailScreen,
-} from './PlaceholderScreens';
+import { ClienteListScreen, ClienteFormScreen, ClienteDetailScreen } from '../../modules/clientes';
 
 const Stack = createNativeStackNavigator<ClientesStackParamList>();
 

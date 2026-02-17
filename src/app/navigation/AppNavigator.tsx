@@ -1,19 +1,32 @@
 import React from 'react';
-import { useAuthStore } from '../../modules/auth/store/authStore';
-import { AuthNavigator } from './AuthNavigator';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useTheme } from 'react-native-paper';
+import type { RootStackParamList } from './types';
 import { TabNavigator } from './TabNavigator';
+import { PerfilScreen } from '../../modules/perfil';
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export function AppNavigator() {
-  const isAuthenticated = useAuthStore((state) => state.isAuthenticated);
-  const isPinSet = useAuthStore((state) => state.isPinSet);
+  const theme = useTheme();
 
-  if (!isPinSet) {
-    return <AuthNavigator initialRoute="SetupPin" />;
-  }
-
-  if (!isAuthenticated) {
-    return <AuthNavigator initialRoute="Login" />;
-  }
-
-  return <TabNavigator />;
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: theme.colors.surface },
+        headerTintColor: theme.colors.onSurface,
+      }}
+    >
+      <Stack.Screen
+        name="Tabs"
+        component={TabNavigator}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="Perfil"
+        component={PerfilScreen}
+        options={{ title: 'Meu Perfil' }}
+      />
+    </Stack.Navigator>
+  );
 }

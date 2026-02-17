@@ -2,11 +2,7 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from 'react-native-paper';
 import type { VendasStackParamList } from './types';
-import {
-  VendaListScreen,
-  NovaVendaScreen,
-  VendaDetailScreen,
-} from './PlaceholderScreens';
+import { VendaListScreen, NovaVendaScreen, VendaDetailScreen } from '../../modules/vendas';
 
 const Stack = createNativeStackNavigator<VendasStackParamList>();
 

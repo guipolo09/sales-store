@@ -36,7 +36,7 @@ export const produtoRepository = {
   findAll(filtro?: string, categoriaId?: number | null): Produto[] {
     const db = getDatabaseSync();
     let sql = 'SELECT * FROM produtos WHERE ativo = 1';
-    const params: unknown[] = [];
+    const params: (string | number | null)[] = [];
 
     if (filtro) {
       sql += ' AND (nome LIKE ? OR codigo_barras LIKE ?)';
@@ -101,7 +101,7 @@ export const produtoRepository = {
   update(id: number, data: UpdateProdutoDTO): void {
     const db = getDatabaseSync();
     const fields: string[] = [];
-    const values: unknown[] = [];
+    const values: (string | number | null)[] = [];
 
     if (data.nome !== undefined) { fields.push('nome = ?'); values.push(data.nome); }
     if (data.descricao !== undefined) { fields.push('descricao = ?'); values.push(data.descricao); }

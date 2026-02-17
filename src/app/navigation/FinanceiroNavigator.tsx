@@ -2,22 +2,22 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTheme } from 'react-native-paper';
 import type { FinanceiroStackParamList } from './types';
+import { FinanceiroMenuScreen } from '../../modules/financeiro/screens/FinanceiroMenuScreen';
+import { CobrancaListScreen } from '../../modules/financeiro/contas-receber/screens/CobrancaListScreen';
+import { CobrancaDetailScreen } from '../../modules/financeiro/contas-receber/screens/CobrancaDetailScreen';
+import { RegistrarPagamentoScreen } from '../../modules/financeiro/contas-receber/screens/RegistrarPagamentoScreen';
+import { DespesaListScreen } from '../../modules/financeiro/contas-pagar/screens/DespesaListScreen';
+import { DespesaFormScreen } from '../../modules/financeiro/contas-pagar/screens/DespesaFormScreen';
+import { FornecedorListScreen } from '../../modules/financeiro/contas-pagar/screens/FornecedorListScreen';
+import { FornecedorFormScreen } from '../../modules/financeiro/contas-pagar/screens/FornecedorFormScreen';
+import { FornecedorDetailScreen } from '../../modules/financeiro/contas-pagar/screens/FornecedorDetailScreen';
 import {
-  FinanceiroMenuScreen,
-  CobrancaListScreen,
-  CobrancaDetailScreen,
-  RegistrarPagamentoScreen,
-  DespesaListScreen,
-  DespesaFormScreen,
-  FornecedorListScreen,
-  FornecedorFormScreen,
-  FornecedorDetailScreen,
   RelatorioMenuScreen,
   RelatorioVendasScreen,
   RelatorioProdutosScreen,
   RelatorioClientesScreen,
   RelatorioFluxoCaixaScreen,
-} from './PlaceholderScreens';
+} from '../../modules/relatorios';
 
 const Stack = createNativeStackNavigator<FinanceiroStackParamList>();
 

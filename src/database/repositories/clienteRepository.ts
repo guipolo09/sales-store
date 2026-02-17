@@ -38,7 +38,7 @@ export const clienteRepository = {
   findAll(filtro?: string): Cliente[] {
     const db = getDatabaseSync();
     let sql = 'SELECT * FROM clientes WHERE ativo = 1';
-    const params: unknown[] = [];
+    const params: (string | number | null)[] = [];
 
     if (filtro) {
       sql += ' AND (nome LIKE ? OR telefone LIKE ?)';
@@ -136,7 +136,7 @@ export const clienteRepository = {
   update(id: number, data: UpdateClienteDTO): void {
     const db = getDatabaseSync();
     const fields: string[] = [];
-    const values: unknown[] = [];
+    const values: (string | number | null)[] = [];
 
     if (data.nome !== undefined) { fields.push('nome = ?'); values.push(data.nome); }
     if (data.telefone !== undefined) { fields.push('telefone = ?'); values.push(data.telefone); }

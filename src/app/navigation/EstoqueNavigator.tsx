@@ -7,10 +7,9 @@ import {
   ProdutoFormScreen,
   ProdutoDetailScreen,
   CategoriaListScreen,
-  CategoriaFormScreen,
   MovimentacaoListScreen,
   EstoqueAlertasScreen,
-} from './PlaceholderScreens';
+} from '../../modules/estoque';
 
 const Stack = createNativeStackNavigator<EstoqueStackParamList>();
 
@@ -47,7 +46,7 @@ export function EstoqueNavigator() {
       />
       <Stack.Screen
         name="CategoriaForm"
-        component={CategoriaFormScreen}
+        component={CategoriaListScreen}
         options={{ title: 'Categoria' }}
       />
       <Stack.Screen

@@ -1,3 +1,11 @@
+import type { NavigatorScreenParams } from '@react-navigation/native';
+
+// Root Stack (envolve tabs + telas globais)
+export type RootStackParamList = {
+  Tabs: NavigatorScreenParams<TabParamList>;
+  Perfil: undefined;
+};
+
 // Auth
 export type AuthStackParamList = {
   SetupPin: undefined;

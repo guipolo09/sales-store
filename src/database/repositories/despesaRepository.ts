@@ -56,7 +56,7 @@ export const despesaRepository = {
   findAll(filtros?: { status?: StatusDespesa; categoriaId?: number; fornecedorId?: number; dataInicio?: string; dataFim?: string }): Despesa[] {
     const db = getDatabaseSync();
     let sql = 'SELECT * FROM despesas WHERE 1=1';
-    const params: unknown[] = [];
+    const params: (string | number | null)[] = [];
 
     if (filtros?.status) { sql += ' AND status = ?'; params.push(filtros.status); }
     if (filtros?.categoriaId) { sql += ' AND categoria_id = ?'; params.push(filtros.categoriaId); }
@@ -95,7 +95,7 @@ export const despesaRepository = {
   update(id: number, data: Partial<CreateDespesaDTO>): void {
     const db = getDatabaseSync();
     const fields: string[] = [];
-    const values: unknown[] = [];
+    const values: (string | number | null)[] = [];
 
     if (data.descricao !== undefined) { fields.push('descricao = ?'); values.push(data.descricao); }
     if (data.categoria_id !== undefined) { fields.push('categoria_id = ?'); values.push(data.categoria_id); }
@@ -221,7 +221,7 @@ export const fornecedorRepository = {
   update(id: number, data: Partial<CreateFornecedorDTO>): void {
     const db = getDatabaseSync();
     const fields: string[] = [];
-    const values: unknown[] = [];
+    const values: (string | number | null)[] = [];
 
     if (data.nome !== undefined) { fields.push('nome = ?'); values.push(data.nome); }
     if (data.telefone !== undefined) { fields.push('telefone = ?'); values.push(data.telefone); }

@@ -35,7 +35,7 @@ export const categoriaRepository = {
   update(id: number, data: Partial<CreateCategoriaDTO>): void {
     const db = getDatabaseSync();
     const fields: string[] = [];
-    const values: unknown[] = [];
+    const values: (string | number | null)[] = [];
 
     if (data.nome !== undefined) { fields.push('nome = ?'); values.push(data.nome); }
     if (data.cor !== undefined) { fields.push('cor = ?'); values.push(data.cor); }

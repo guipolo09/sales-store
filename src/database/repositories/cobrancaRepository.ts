@@ -32,7 +32,7 @@ export const cobrancaRepository = {
   findAll(filtros?: { status?: StatusCobranca; clienteId?: number; dataInicio?: string; dataFim?: string }): Cobranca[] {
     const db = getDatabaseSync();
     let sql = 'SELECT * FROM cobrancas WHERE 1=1';
-    const params: unknown[] = [];
+    const params: (string | number | null)[] = [];
 
     if (filtros?.status) {
       sql += ' AND status = ?';

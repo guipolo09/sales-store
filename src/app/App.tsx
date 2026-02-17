@@ -5,12 +5,16 @@ import { AppNavigator } from './navigation/AppNavigator';
 import { getDatabase } from '../database/connection';
 import { Loading } from '../shared/components/feedback/Loading';
 
-export default function App() {
+function AppContent() {
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
     async function init() {
-      await getDatabase();
+      try {
+        await getDatabase();
+      } catch (error) {
+        console.error('Failed to initialize database:', error);
+      }
       setIsReady(true);
     }
     init();
@@ -21,9 +25,17 @@ export default function App() {
   }
 
   return (
-    <AppProviders>
+    <>
       <StatusBar style="auto" />
       <AppNavigator />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <AppProviders>
+      <AppContent />
     </AppProviders>
   );
 }
